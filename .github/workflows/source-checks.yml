@@ -110,7 +110,8 @@ jobs:
     needs: resolve
     runs-on: ${{ matrix.os }}
     environment: source-read
-    timeout-minutes: 90
+    # The Intel Mac runner takes over two thirds of 90 minutes for the whole suite, so a slow day there needs the room.
+    timeout-minutes: ${{ matrix.family == 'macos' && 120 || 90 }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.resolve.outputs.matrix) }}
